@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Spotter</title>
+<meta name="claude:search" content="A shared tracker for personal training packages and sessions, in Turkish. Members who share a package see how many sessions are left as a grid of yellow weight plates on cobalt blue, log sessions under their own account, and either of them approves or rejects entries the trainer sends. Also known as a PT session counter, gym punch card or lesson package tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f1f);--ink:light-dark(#0d1330,#eef0fb);--soft:light-dark(#565d7a,#a5accb);--line:light-dark(#d9dcea,#2a3154);--field:light-dark(#fff,#151b35);--blue:light-dark(#1537d1,#1a35b0);--link:light-dark(#1537d1,#a9b8ff);--bad:light-dark(#c01829,#ff929b);--yel:#ffd42a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,p{margin:0}
+h2{font-size:26px;font-stretch:112%;font-weight:800;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid currentColor;border-radius:99px;background:none;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #0d1330}
+.go{background:var(--yel);border-color:var(--yel);color:#0d1330}
+.txt{border:0;padding:8px 10px;color:var(--link)}
+.no{color:var(--bad)}
+header{background:var(--blue);color:#fff;padding-block:16px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:24px;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+.top button{border:0;padding-inline:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 3px}
+.chips button{flex:none;border-color:#ffffff80;font-weight:550}
+.chips [aria-pressed=true]{background:#fff;color:#1230b8;border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:center;padding-top:12px}
+.num{flex:none;font-size:clamp(130px,25vw,250px);font-weight:900;font-stretch:80%;line-height:.8;letter-spacing:-.05em;padding-top:.06em}
+.cap{font-size:24px;font-weight:750;margin-top:12px}
+.sub{color:#dfe5ff}
+.discs{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(5px,1.2vw,12px)}
+.discs i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--blue) 0 13%,#d7a900 14% 19%,var(--yel) 20% 42%,#eabb0c 43% 47%,var(--yel) 48%)}
+.discs .u{background:radial-gradient(circle,#ffffff70 0 10%,transparent 11%);border:2px solid #ffffff60}
+.discs .p{background:radial-gradient(circle,var(--yel) 0 13%,transparent 14%);border:3px dashed var(--yel)}
+.key{margin-top:12px;font-size:14px;color:#dfe5ff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.warn{background:var(--yel);color:#0d1330;font-weight:650}
+.warn p{padding-block:12px}.warn p+p{border-top:1px solid #0d133040}
+section{padding-block:28px 6px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;padding-block:14px;border-bottom:1px solid var(--line);align-items:center}
+.day{font-weight:850;font-size:30px;line-height:1;font-stretch:85%}
+.day small{display:block;font-size:13px;font-weight:550;font-stretch:100%;color:var(--soft);margin-top:4px}
+.row b{font-weight:700}.row p{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pend .row{border-bottom-color:var(--line)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.flt{display:flex;gap:4px;overflow-x:auto;padding:3px}
+.flt button{flex:none;border-color:transparent;padding-inline:14px;color:var(--soft)}
+.flt [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.none{color:var(--soft);padding-block:16px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:16px 0}
+dt{color:var(--soft);font-size:14px}dd{margin:0;font-size:22px;font-weight:750}
+footer{padding-block:28px 90px;color:var(--soft);font-size:14px}
+dialog{border:0;border-radius:20px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:92dvh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#060a1cb0}
+form{display:grid;gap:14px;margin-top:16px}
+label,legend{font-weight:650;font-size:15px}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border:1.5px solid var(--soft);border-radius:10px;background:var(--field);font-size:16px;font-weight:400}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+fieldset label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:450}
+input[type=checkbox]{width:22px;height:22px;accent-color:#1537d1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.hint{font-size:14px;color:var(--soft)}
+#toast{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#0d1330;color:#fff;border:1px solid #ffffff50;padding:8px 18px;border-radius:14px;display:flex;align-items:center;gap:8px;min-height:48px;z-index:5}
+#toast button{border:0;color:var(--yel)}
+#gate{padding-block:30px;font-size:19px;max-width:560px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.lead{display:flex;align-items:flex-end;gap:16px}.num{font-size:128px}.cap{margin:0;font-size:22px;line-height:1.15}.sub{font-size:15px}.row{grid-template-columns:50px minmax(0,1fr)}.row .btns{grid-column:2;justify-content:flex-start}.row .txt{padding-left:0}.acts button{flex:1 1 auto}}
+</style></head><body>
+<header><div class="in">
+<div class="top"><h1>Spotter</h1><button id="openSet" hidden>Ayarlar</button></div>
+<p id="gate" role="status">Kayıtlar yükleniyor…</p>
+<div id="heroBox"></div>
+</div></header>
+<div class="warn" id="warn"></div>
+<main class="in" id="main" hidden>
+<section class="pend" id="pend"></section>
+<section id="pkgInfo"></section>
+<section id="histBox"><div class="bar"><h2>Ders geçmişi</h2><div class="flt" id="flt"></div></div><div id="hist"></div></section>
+</main>
+<footer class="in" id="foot" hidden></footer>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dLesson" aria-labelledby="lT"><h2 id="lT"></h2><form id="fLesson">
+<label>Ne oldu?<select id="lType"></select></label>
+<label>Paket<select id="lPkg"></select></label>
+<div class="two"><label>Tarih<input type="date" id="lDate" required></label><label>Saat<input type="time" id="lTime" required></label></div>
+<fieldset id="lWho"></fieldset>
+<label>Not (isteğe bağlı)<input id="lNote" maxlength="300" autocomplete="off"></label>
+<p class="hint" id="lHint"></p>
+<div class="btns"><button type="button" class="txt" data-close>Vazgeç</button><button class="go" id="lGo"></button></div>
+</form></dialog>
+
+<dialog id="dPkg" aria-labelledby="pT"><h2 id="pT"></h2><form id="fPkg">
+<label>Paket adı<input id="pName" maxlength="60" required autocomplete="off" placeholder="Örneğin: Ocak paketi"></label>
+<div class="two"><label>Toplam ders<input id="pTotal" type="number" inputmode="numeric" min="1" max="200" required></label><label>Önceden kullanılan<input id="pUsed" type="number" inputmode="numeric" min="0" max="200"></label></div>
+<div class="two"><label>Ücret (TL)<input id="pPrice" type="number" inputmode="decimal" min="0" step="any"></label><label>Ödenen (TL)<input id="pPaid" type="number" inputmode="decimal" min="0" step="any"></label></div>
+<div class="two"><label>Başlangıç<input id="pStart" type="date" required></label><label>Son kullanma<input id="pEnd" type="date"></label></div>
+<p class="hint" id="pHint"></p>
+<div class="btns"><button type="button" class="txt" data-close>Vazgeç</button><button class="go" id="pGo"></button></div>
+</form></dialog>
+
+<dialog id="dSet" aria-labelledby="sT"><h2 id="sT">Ayarlar</h2><form id="fSet">
+<div id="sRoles"></div>
+<label>Derse katılanlar, virgülle ayır<input id="sPeople" maxlength="200" autocomplete="off"></label>
+<p class="hint">İki ya da daha fazla isim yazarsan her derste kimin geldiğini işaretleyebilirsin. Paketten yine tek ders düşer.</p>
+<p class="hint"><b>Kişi eklemek için:</b> bu sayfanın Paylaş menüsünden e-postasını Editör (Editor) olarak davet et. Kendi Claude hesabıyla açınca burada görünür, rolünü sen seçersin. Üyelerin girişi hemen işlenir, hocanınki onaya düşer.</p>
+<div class="btns"><button type="button" class="txt" data-close>Vazgeç</button><button class="go">Kaydet</button></div>
+</form></dialog>
+
+<dialog id="dNo" aria-labelledby="nT"><h2 id="nT">Girişi reddet</h2><form id="fNo">
+<label>Neden? (isteğe bağlı, hoca görür)<input id="nWhy" maxlength="200" autocomplete="off"></label>
+<div class="btns"><button type="button" class="txt" data-close>Vazgeç</button><button class="no">Reddet</button></div>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// burn: does this outcome use up a session?
+const T={done:['Ders yapıldı',1],late:['Geç iptal ya da gelmedik, ders yandı',1],us:['Biz iptal ettik, ders yanmadı',0],pt:['Hoca iptal etti, ders yanmadı',0]};
+const F={all:'Tümü',burn:'Kullanılan',free:'Yanmayan iptal',no:'Reddedilen'};
+// Every account writes only inside log/<own id>, so an entry's author is the account that saved it.
+// D is folded from those logs: newest write wins, and only accounts the owner made members count directly.
+const D={packages:{},lessons:{},requests:{},decisions:{},settings:{}},roles={},joined=new Set(),items={},raw={},seen=new Set(),subs=new Set();
+let db,user,me,isOwn=false,owner=false,names={},sel=null,flt='all',limit=40,cur={},busy=false,timer;
+const p2=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},now=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s+'T00:00')),dt=s=>new Date(s+'T00:00');
+const fd=(s,o={day:'numeric',month:'long',year:'numeric'})=>isD(s)?dt(s).toLocaleDateString('tr-TR',o):'';
+const tl=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:0})+' TL';
+const num=(v,max)=>Math.min(max,Math.max(0,Number(v)||0));
+// Everything stored passes through here on read and on approval
+const clean={lessons:d=>({pkg:String(d?.pkg??''),type:Object.hasOwn(T,d?.type)?d.type:'done',date:isD(d?.date)?d.date:today(),time:/^\d\d:\d\d$/.test(d?.time)?d.time:'00:00',who:Array.isArray(d?.who)?d.who.slice(0,10).map(x=>String(x).slice(0,40)):[],note:String(d?.note??'').slice(0,300),by:String(d?.by??''),ok:String(d?.ok??''),ed:String(d?.ed??'')}),
+packages:d=>({name:String(d?.name||'Paket').slice(0,60),total:Math.max(1,Math.round(num(d?.total,200))),used:Math.round(num(d?.used,200)),price:num(d?.price,1e8),paid:num(d?.paid,1e8),start:isD(d?.start)?d.start:today(),end:isD(d?.end)?d.end:'',closed:!!d?.closed,by:String(d?.by??''),ok:String(d?.ok??''),ed:String(d?.ed??'')})};
+const kept=([id])=>D.decisions[id]?.ok!==false;
+const L=()=>Object.entries(D.lessons).filter(kept).map(([id,d])=>({id,...clean.lessons(d)})),P=()=>Object.entries(D.packages).filter(kept).map(([id,d])=>({id,...clean.packages(d)})).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:a.id<b.id?-1:1);
+const reqs=()=>Object.entries(D.requests).filter(([,r])=>r&&clean[r.col]&&['add','edit','del'].includes(r.op)&&!(r.col==='packages'&&r.op==='del')).map(([id,r])=>({id,op:r.op,col:r.col,target:String(r.target||''),at:Number(r.at)||0,au:r.au,d:clean[r.col](r.data)})).sort((a,b)=>a.at-b.at);
+const open=()=>reqs().filter(r=>!D.decisions[r.id]);
+const stat=p=>{const u=p.used+L().filter(l=>l.pkg===p.id&&T[l.type][1]).length;return{u,left:p.total-u,wait:open().filter(r=>r.op==='add'&&r.col==='lessons'&&r.d.pkg===p.id&&T[r.d.type][1]).length}};
+const live=()=>P().filter(p=>!p.closed),best=()=>{const a=live();return a.find(p=>stat(p).left>0&&(!p.end||p.end>=today()))||a.at(-1)||P().at(-1)};
+const full=u=>['owner','member'].includes(roles[u]?.role);
+const nm=(u,cap)=>u===me?(cap?'Sen':'sen'):String(roles[u]?.name||names[u]||'')||(roles[u]?.role==='pt'?'Hoca':full(u)?'Üye':'Yeni kişi');
+const did=(u,v)=>E(nm(u,1)+' '+v+(u===me?'n':''));
+const people=()=>(Array.isArray(D.settings.main?.people)?D.settings.main.people:[]).map(String);
+const pname=id=>D.packages[id]?clean.packages(D.packages[id]).name:'Silinmiş paket';
+
+const toast=(m,undo)=>{clearTimeout(timer);$('toast').innerHTML='<span>'+E(m)+'</span>'+(undo?'<button>Geri al</button>':'');$('toast').hidden=false;if(undo)$('toast').querySelector('button').onclick=()=>{$('toast').hidden=true;run(undo,'Geri alındı')};timer=setTimeout(()=>$('toast').hidden=true,undo?8000:4500)};
+const run=async(f,ok,undo)=>{if(busy)return false;busy=true;try{await f();if(ok)toast(ok,undo);return true}catch(e){toast(e?.code==='quota_exceeded'?'Kayıt alanı dolu, kaydedilemedi.':e?.code==='invalid_argument'?'Kaydedilemedi. Bu işlem için yetkin olmayabilir.':'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.');return false}finally{busy=false}};
+const nid=()=>db.collection('log').doc().id;
+const put=(col,rec,data)=>db.doc('log/'+me+'/items/'+col+'.'+rec).set({col,rec,data:data||{},del:!data,at:Math.max(Date.now(),(raw[col+'.'+rec]||0)+1)});
+// Members write the record; anyone else files a request that a member has to approve
+const save=(op,col,id,data,ok,undo)=>owner?run(()=>put(col,id||nid(),op==='del'?null:op==='add'?{...data,by:me}:{...data,ed:me}),ok,undo)
+:run(()=>put('requests',nid(),{op,col,target:id||'',data,at:Date.now()}),'Onaya gönderildi');
+const approve=id=>{const r=reqs().find(x=>x.id===id);if(!r)return;
+ if(r.op!=='add'&&!D[r.col][r.target])return run(()=>put('decisions',id,{ok:false,why:'Kayıt artık yok'}),'Bu kayıt zaten silinmiş, giriş kapatıldı');
+ run(async()=>{const old=r.op!=='add'&&clean[r.col](D[r.col][r.target]);
+ await put(r.col,r.op==='add'?id:r.target,r.op==='del'?null:{...r.d,by:old?old.by:r.au,ed:old?r.au:'',ok:me});
+ await put('decisions',id,{ok:true})},'Onaylandı')};
+function fold(){
+ for(const c of['packages','lessons','requests','decisions'])D[c]={};for(const k in raw)delete raw[k];const top={};
+ for(const[u,list]of Object.entries(items))for(const x of list){
+  if(!x||typeof x.rec!=='string'||!['packages','lessons','requests','decisions'].includes(x.col))continue;
+  const at=Number(x.at)||0;
+  if(x.col==='requests'){if(!x.del)D.requests[u+'~'+x.rec]={...x.data,au:u};continue}
+  if(!full(u)&&!(at<=(Number(roles[u]?.until)||0)))continue;
+  const k=x.col+'.'+x.rec;if(!top[k]||at>top[k].at){top[k]={x,at,u};raw[k]=at}}
+ for(const{x,u}of Object.values(top))if(!x.del)D[x.col][x.rec]={...x.data,au:u}}
+
+const lessonLine=d=>[d.time!=='00:00'&&d.time,pname(d.pkg),d.who.join(', '),d.note].filter(Boolean).map(E).join(' · ');
+const pkgLine=d=>[d.name,d.total+' ders',d.used?d.used+' önceden kullanılmış':'',d.price?tl(d.price):'',d.price||d.paid?tl(d.paid)+' ödendi':'',fd(d.start)+(d.end?' – '+fd(d.end):'')].filter(Boolean).map(E).join(' · ');
+const line=(c,d)=>c==='lessons'?E(T[d.type][0])+' · '+fd(d.date,{day:'numeric',month:'long'})+' · '+lessonLine(d):pkgLine(d);
+const day=s=>`<div class="day">${dt(s).getDate()}<small>${dt(s).toLocaleDateString('tr-TR',{month:'short',weekday:'short'})}</small></div>`;
+const reqRow=(r,b)=>{const old=r.op!=='add'&&D[r.col][r.target]&&clean[r.col](D[r.col][r.target]),x=r.op==='del'&&old||r.d,h=r.col==='packages'?(r.op==='add'?'Yeni paket':'Paket değişikliği'):r.op==='del'?'Silme isteği: '+T[x.type][0]:r.op==='edit'?'Düzeltme: '+T[x.type][0]:T[x.type][0];
+ return `<div class="row">${day(r.col==='packages'?x.start:x.date)}<div><b>${E(h)}</b><p>${r.col==='lessons'?lessonLine(x):pkgLine(x)}</p>${r.op==='edit'&&old?`<p>Önceki: ${line(r.col,old)}</p>`:''}<p>${did(r.au,'girdi')}</p>${D.decisions[r.id]?`<p>${did(D.decisions[r.id].au,'reddetti')}${D.decisions[r.id].why?'. Neden: '+E(D.decisions[r.id].why):''}</p>`:''}</div><div class="btns">${b}</div></div>`};
+
+function draw(){
+ if(!ready())return;
+ $('gate').hidden=true;$('main').hidden=$('foot').hidden=false;$('openSet').hidden=!isOwn;
+ const ps=P(),wait=open().filter(r=>owner||r.au===me);let p=ps.find(x=>x.id===sel);if(!p)p=best();
+ const wait1=wait.length;
+ if(!p){$('heroBox').innerHTML=`<div class="hero"><div><div class="cap" style="font-size:38px;line-height:1.05">İlk paketi ekle, saymayı Spotter yapsın</div><p class="sub" style="margin-top:12px">Paketin yarısındaysanız kullanılan ders sayısını da yaz.</p><div class="acts"><button class="go" data-a="newP">${owner?'Paket ekle':'Paketi onaya gönder'}</button></div></div><div class="discs" style="--c:5" aria-hidden="true">${'<i class="u"></i>'.repeat(3)+'<i></i>'.repeat(7)}</div></div>`;$('warn').innerHTML='';$('pkgInfo').innerHTML='';$('histBox').hidden=true}
+ else{const s=stat(p),w=Math.min(s.wait,Math.max(0,s.left)),u=Math.min(s.u,p.total);
+ $('histBox').hidden=false;
+ $('heroBox').innerHTML=(ps.length>1?`<div class="chips">${[...ps].reverse().map(x=>`<button data-a="sel" data-id="${E(x.id)}" aria-pressed="${x.id===p.id}">${E(x.name)}${x.closed?' (kapalı)':''}</button>`).join('')}</div>`:'')+
+ `<div class="hero"><div class="lead"><div class="num">${Math.max(0,s.left)}</div><div><p class="cap">ders kaldı</p><p class="sub">${E(p.name)}, ${p.total} dersin ${s.u} tanesi kullanıldı</p></div></div>
+ <div><div class="discs" style="--c:${p.total<=12?Math.min(5,p.total):p.total<=30?8:p.total<=60?10:15}" role="img" aria-label="${u} kullanılan, ${w} onay bekleyen, ${Math.max(0,p.total-u-w)} kalan ders">${'<i class="u"></i>'.repeat(u)+'<i class="p"></i>'.repeat(w)+'<i></i>'.repeat(Math.max(0,p.total-u-w))}</div>${w?`<p class="key">Kesikli halkalar onay bekleyen dersler.</p>`:''}
+ <div class="acts"><button class="go" data-a="newL">${owner?'Ders ekle':'Dersi onaya gönder'}</button><button data-a="newP">Yeni paket</button></div></div></div>`;
+ const m=[],days=p.end?Math.round((dt(p.end)-dt(today()))/864e5):null,next=live().some(x=>x.id!==p.id&&stat(x).left>0);
+ if(!p.closed){if(s.left<0)m.push(`Paket ${-s.left} ders aşıldı.`);else if(!s.left)m.push(next?'Bu paket bitti, sıradaki pakete geçebilirsiniz.':'Bu paket bitti. Yeni paket zamanı.');else if(s.left<=2&&!next)m.push(`Son ${s.left} ders. Yeni paketi konuşmanın zamanı.`);
+ if(s.left>0&&days!==null&&days<=14)m.push(days<0?`Paketin süresi ${fd(p.end)} tarihinde doldu, ${s.left} ders kaldı.`:days===0?`Paketin süresi bugün doluyor, ${s.left} ders kaldı.`:`Paketin süresi ${days} gün sonra doluyor, ${s.left} ders kaldı.`)}
+ $('warn').innerHTML=m.map(x=>`<p class="in">${E(x)}</p>`).join('');
+ const debt=p.price-p.paid;
+ $('pkgInfo').innerHTML=`<div class="bar"><h2>${E(p.name)}</h2><div class="btns"><button class="txt" data-a="editP" data-id="${E(p.id)}">Düzenle</button>${owner?`<button class="txt" data-a="closeP" data-id="${E(p.id)}">${p.closed?'Yeniden aç':'Kapat'}</button>${L().some(l=>l.pkg===p.id)?'':`<button class="txt no" data-a="delP" data-id="${E(p.id)}">Sil</button>`}`:''}</div></div>
+ <dl><div><dt>Başlangıç</dt><dd>${fd(p.start,{day:'numeric',month:'short',year:'numeric'})}</dd></div>${p.end?`<div><dt>Son kullanma</dt><dd>${fd(p.end,{day:'numeric',month:'short',year:'numeric'})}</dd></div>`:''}${p.price?`<div><dt>Ücret</dt><dd>${tl(p.price)}</dd></div><div><dt>Ders başı</dt><dd>${tl(p.price/p.total)}</dd></div><div><dt>Ödeme</dt><dd>${debt>0?tl(debt)+' kaldı':'Tamam'}</dd></div>`:''}</dl>`}
+ const fresh=isOwn?[...joined].filter(u=>!roles[u]):[];
+ $('pend').hidden=!wait1&&!fresh.length;
+ $('pend').innerHTML=fresh.map(u=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${E(nm(u,1))} katıldı</b><p>Rolü ne? Sen seçene kadar girişleri onaya düşer.</p></div><div class="btns" style="grid-column:auto"><button data-a="asPt" data-id="${E(u)}">Hoca</button><button data-a="asMem" data-id="${E(u)}">Üye</button></div></div>`).join('')+(fresh.length&&wait1?'<div style="height:28px"></div>':'')+(wait1?`<h2>${owner?`Onay bekleyen ${wait1} giriş`:`${wait1} girişin onay bekliyor`}</h2>`+wait.map(r=>reqRow(r,owner?`<button class="no" data-a="no" data-id="${E(r.id)}">Reddet</button><button class="go" data-a="ok" data-id="${E(r.id)}">Onayla</button>`:`<button class="txt" data-a="copy" data-id="${E(r.id)}">Haber mesajı kopyala</button><button class="txt no" data-a="undoR" data-id="${E(r.id)}">Geri çek</button>`)).join(''):'');
+ $('flt').innerHTML=Object.entries(F).map(([k,v])=>`<button data-a="flt" data-id="${k}" aria-pressed="${k===flt}">${v}</button>`).join('');
+ let rows;
+ if(flt==='no')rows=reqs().filter(r=>D.decisions[r.id]&&!D.decisions[r.id].ok).reverse().map(r=>reqRow(r,owner?`<button class="txt" data-a="ok" data-id="${E(r.id)}">Yine de onayla</button>`:''));
+ else rows=L().filter(l=>(!p||l.pkg===p.id)&&(flt==='all'||(flt==='burn')===!!T[l.type][1])).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).map(l=>{const w=wait.some(r=>r.target===l.id);return `<div class="row">${day(l.date)}<div><b>${E(T[l.type][0])}</b><p>${lessonLine(l)}</p><p>${did(l.by,'girdi')}${l.ed?', '+(l.ed===me?'sen düzenledin':E(nm(l.ed))+' düzenledi'):''}${l.ok?', '+(l.ok===me?'sen onayladın':E(nm(l.ok))+' onayladı'):''}</p></div><div class="btns">${!owner&&w?'<p>Değişiklik onay bekliyor</p>':`<button class="txt" data-a="editL" data-id="${E(l.id)}">Düzenle</button><button class="txt no" data-a="delL" data-id="${E(l.id)}">Sil</button>`}</div></div>`});
+ $('hist').innerHTML=(rows.slice(0,limit).join('')||`<p class="none">${flt==='no'?'Reddedilen giriş yok.':flt==='all'?'Bu pakette henüz ders kaydı yok.':'Bu türde kayıt yok.'}</p>`)+(rows.length>limit?`<p style="padding-block:14px"><button data-a="more">Daha fazla göster</button></p>`:'');
+ $('foot').textContent=owner?'Girişlerin kendi adınla hemen işlenir. Hocanın girişleri üyelerden biri onaylayınca pakete işlenir.':(roles[me]?'':'Rolün henüz seçilmedi. ')+'Girişlerin kendi adınla gider, üyelerden biri onaylayınca pakete işlenir.';
+}
+
+const ready=()=>['settings','roles','log'].every(c=>seen.has(c))&&[...joined].every(u=>seen.has('i'+u));
+const show=(d,v)=>{for(const[k,x]of Object.entries(v))$(k).value=x;$(d).showModal()};
+function lessonForm(id,v){
+ if(!P().length)return;const l=id&&D.lessons[id]?clean.lessons(D.lessons[id]):null,opts=P().filter(p=>!p.closed||p.id===(l?.pkg)||p.id===sel);
+ cur={d:'dLesson',id:id||'',touched:!!l};
+ $('lT').textContent=l?'Dersi düzenle':'Ders ekle';$('lGo').textContent=owner?'Kaydet':'Onaya gönder';
+ $('lType').innerHTML=Object.entries(T).map(([k,x])=>`<option value="${k}">${x[0]}</option>`).join('');
+ $('lPkg').innerHTML=(opts.length?opts:P()).map(p=>`<option value="${E(p.id)}">${E(p.name)} (${stat(p).left} kaldı)</option>`).join('');
+ const names=[...new Set([...people(),...(l?.who||[])])];$('lWho').hidden=names.length<2;
+ $('lWho').innerHTML='<legend>Kim geldi?</legend>'+names.map((n,i)=>`<label><input type="checkbox" id="w${i}" value="${E(n)}" ${!l||l.who.includes(n)?'checked':''}>${E(n)}</label>`).join('');
+ const want=l?.pkg||(sel&&opts.some(p=>p.id===sel)?sel:best()?.id);
+ show('dLesson',v||{lType:l?.type||'done',lPkg:want,lDate:l?.date||today(),lTime:l?.time||now(),lNote:l?.note||''});hint()}
+const hint=()=>{const b=T[$('lType').value]?.[1];$('lHint').textContent=b?'Paketten 1 ders düşer.':'Paketten ders düşmez.'};
+function pkgForm(id,v){const p=id&&D.packages[id]?clean.packages(D.packages[id]):null;cur={d:'dPkg',id:id||''};
+ $('pT').textContent=p?'Paketi düzenle':'Yeni paket';$('pGo').textContent=owner?'Kaydet':'Onaya gönder';$('pHint').textContent='Önceden kullanılan: Spotter\'a geçmeden önce yaptığınız dersler. Yoksa boş bırak.';
+ show('dPkg',v||{pName:p?.name||'',pTotal:p?.total||10,pUsed:p?.used||'',pPrice:p?.price||'',pPaid:p?.paid||'',pStart:p?.start||today(),pEnd:p?.end||''})}
+const setRole=(u,role,name=roles[u]?.name||'')=>run(()=>db.doc('roles/'+u).set({role,name,until:full(u)&&role==='pt'?Date.now():Number(roles[u]?.until)||0}),role==='pt'?'Hoca olarak eklendi':'Üye olarak eklendi');
+const A={newL:()=>lessonForm(),editL:lessonForm,newP:()=>pkgForm(),editP:pkgForm,
+ sel:id=>{sel=id;limit=40;draw()},flt:id=>{flt=id;limit=40;draw()},more:()=>{limit+=40;draw()},
+ delL:id=>{const old=D.lessons[id];if(old)save('del','lessons',id,clean.lessons(old),'Ders silindi',()=>put('lessons',id,clean.lessons(old)))},
+ delP:id=>{const old=D.packages[id];if(old)save('del','packages',id,{},'Paket silindi',()=>put('packages',id,clean.packages(old)))},
+ closeP:id=>{const p=clean.packages(D.packages[id]);p.closed=!p.closed;save('edit','packages',id,p,p.closed?'Paket kapatıldı':'Paket yeniden açıldı')},
+ ok:approve,no:id=>{cur={d:'dNo',id};show('dNo',{nWhy:''})},
+ asPt:u=>setRole(u,'pt'),asMem:u=>setRole(u,'member'),
+ undoR:id=>run(()=>put('requests',id.slice(me.length+1),null),'Giriş geri çekildi'),
+ copy:async id=>{const r=reqs().find(x=>x.id===id);if(!r)return;try{await navigator.clipboard.writeText("Spotter'da onayını bekleyen bir giriş var: "+(r.op==='del'?'silme, ':r.op==='edit'?'düzeltme, ':'')+(r.col==='lessons'?T[r.d.type][0]+', '+fd(r.d.date)+' '+r.d.time:'paket, '+r.d.name));toast('Mesaj kopyalandı')}catch{toast('Kopyalanamadı')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('close'in b.dataset)b.closest('dialog').close();else if(b.dataset.a)A[b.dataset.a](b.dataset.id)});
+$('openSet').onclick=()=>{cur={d:'dSet'};$('sRoles').innerHTML=[...new Set([me,...joined])].map((u,i)=>`<div class="two" style="margin-bottom:12px"><label>${u===me?'Senin adın':'Adı'}<input id="rn${i}" data-u="${E(u)}" maxlength="40" autocomplete="off" value="${E(roles[u]?.name||names[u]||'')}"></label>${u===me?'<p class="hint" style="padding-bottom:12px">Üye, sayfanın sahibi</p>':`<label>Rolü<select id="rr${i}"><option value="">Seçilmedi</option><option value="member" ${full(u)?'selected':''}>Üye</option><option value="pt" ${roles[u]?.role==='pt'?'selected':''}>Hoca</option></select></label>`}</div>`).join('');show('dSet',{sPeople:people().join(', ')})};
+$('lType').onchange=hint;$('lDate').oninput=$('lTime').oninput=()=>cur.touched=true;
+const form=(f,g)=>$(f).onsubmit=async e=>{e.preventDefault();const b=e.submitter||$(f).querySelector('.go,.no');b.disabled=true;try{if(await g())$(f).closest('dialog').close()}finally{b.disabled=false}};
+form('fLesson',()=>{const keep=cur.id&&D.lessons[cur.id];if(!cur.touched){$('lDate').value=today();$('lTime').value=now()}
+ return save(cur.id?'edit':'add','lessons',cur.id,clean.lessons({pkg:$('lPkg').value,type:$('lType').value,date:$('lDate').value,time:$('lTime').value,note:$('lNote').value.trim(),who:$('lWho').hidden?[]:[...$('lWho').querySelectorAll(':checked')].map(x=>x.value),by:keep?keep.by:owner?'owner':'pt'}),'Ders kaydedildi')});
+form('fPkg',async()=>{if($('pEnd').value&&$('pEnd').value<$('pStart').value){$('pHint').textContent='Son kullanma tarihi başlangıçtan önce olamaz.';return false}
+ if(+$('pUsed').value>+$('pTotal').value){$('pHint').textContent='Önceden kullanılan ders, toplamdan fazla olamaz.';return false}
+ const old=cur.id&&D.packages[cur.id],id=cur.id||(owner?nid():''),r=await save(cur.id?'edit':'add','packages',id,clean.packages({name:$('pName').value.trim(),total:$('pTotal').value,used:$('pUsed').value,price:$('pPrice').value,paid:$('pPaid').value,start:$('pStart').value,end:$('pEnd').value,closed:old?.closed}),'Paket kaydedildi');
+ if(r&&owner){sel=id;draw()}return r});
+form('fSet',()=>run(async()=>{for(const n of $('sRoles').querySelectorAll('input')){const u=n.dataset.u,name=n.value.trim(),role=u===me?'owner':$('rr'+n.id.slice(2)).value;
+ if(role&&(role!==roles[u]?.role||name!==roles[u]?.name))await db.doc('roles/'+u).set({role,name,until:full(u)&&role==='pt'?Date.now():Number(roles[u]?.until)||0})}
+ await db.doc('settings/main').set({people:[...new Set($('sPeople').value.split(',').map(x=>x.trim().slice(0,40)).filter(Boolean))].slice(0,10)})},'Ayarlar kaydedildi'));
+form('fNo',()=>run(()=>put('decisions',cur.id,{ok:false,why:$('nWhy').value.trim()}),'Reddedildi, paketten ders düşmedi'));
+
+let back=null;const gate=m=>{$('gate').textContent=m;$('gate').hidden=false};
+const start=async s=>{back=s;
+ const slow=setTimeout(()=>gate('Kayıtlara henüz ulaşılamıyor. Bağlantını kontrol et, sayfa denemeye devam ediyor.'),10000);
+ const[d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]).catch(()=>[]);
+ if(!d||!u){clearTimeout(slow);return gate('Kayıtları görmek için Claude hesabınla giriş yapıp sayfayı yeniden aç.')}
+ user=u;isOwn=(await u.isOwner())??false;me=await u.id();
+ if(!me||!isOwn&&!(await u.canEdit())){clearTimeout(slow);return gate('Bu kayıtlar özel. Sayfanın sahibinden seni Editör olarak davet etmesini iste.')}
+ db=d;
+ const dead=()=>{clearTimeout(slow);gate('Kayıtlarla bağlantı kesildi. Sayfayı yeniden aç.')};
+ let reg=false,asked='';
+ const upd=()=>{
+  for(const id of joined)if(!subs.has(id)){subs.add(id);db.collection('log/'+id+'/items').limit(1000).onSnapshot(q=>{if(q.metadata.fromCache&&!seen.has('i'+id))return;items[id]=q.docs.map(x=>x.data());seen.add('i'+id);upd()},dead)}
+  owner=isOwn||full(me);
+  if(!reg&&seen.has('log')&&seen.has('roles')){reg=true;(async()=>{try{if(!joined.has(me))await db.doc('log/'+me).set({at:Date.now()});if(isOwn&&roles[me]?.role!=='owner')await db.doc('roles/'+me).set({role:'owner',name:roles[me]?.name||''})}catch{toast('Hesabın kaydedilemedi. Sayfayı yeniden aç.')}})()}
+  const ids=[...joined].sort().slice(0,64);if(ids.length&&ids.join()!==asked){asked=ids.join();user.profiles(ids).then(ps=>{for(const i of ids)names[i]=ps?.[i]?.name||'';draw()})}
+  if(!ready())return;
+  clearTimeout(slow);fold();draw();
+  if(back?.d){const b=back;back=null;if(b.d==='dLesson')lessonForm(b.id,b.v);else if(b.d==='dPkg')pkgForm(b.id,b.v);else if(b.d==='dNo'){if(D.requests[b.id])show(b.d,b.v)}cur={d:b.d,id:b.id,touched:b.touched};for(const[i,x]of Object.entries(b.c||{}))if($(i))$(i).checked=x}};
+ const sub=(c,g)=>db.collection(c).limit(1000).onSnapshot(q=>{if(q.metadata.fromCache&&!seen.has(c))return;g(q.docs);seen.add(c);upd()},dead);
+ sub('settings',a=>{D.settings=Object.fromEntries(a.map(x=>[x.id,x.data()]))});
+ sub('roles',a=>{for(const k in roles)delete roles[k];for(const x of a)roles[x.id]=x.data()});
+ sub('log',a=>{for(const x of a)joined.add(x.id)});
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{const o=document.querySelector('dialog[open]');if(!o)return{};const v={},c={};o.querySelectorAll('input,select').forEach(x=>x.type==='checkbox'?c[x.id]=x.checked:v[x.id]=x.value);return{d:o.id,id:cur.id,touched:cur.touched,v,c}});
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

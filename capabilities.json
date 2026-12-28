@@ -1,0 +1,11 @@
+{
+  "db": {
+    "rules": [
+      { "path": "", "read": "admin", "write": "owner" },
+      { "path": "requests", "read": "admin", "write": "owner" },
+      { "path": "log", "read": "admin", "write": "owner" },
+      { "path": "log/{self}", "read": "admin", "write": "admin" }
+    ]
+  },
+  "user": { "scopes": ["profile"] }
+}
