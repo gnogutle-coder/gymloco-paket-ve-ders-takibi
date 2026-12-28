@@ -1,0 +1,1 @@
+# gymloco-paket-ve-ders-takibi
